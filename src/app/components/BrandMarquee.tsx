@@ -6,9 +6,9 @@ import { InfiniteMovingCards } from "./ui/InfiniteMovingCards";
 
 const clients = [
   { key: "natural-catch", src: "/clients/natural-catch.svg", name: "Natural Catch", w: 1202, h: 305 },
-  { key: "ehs", src: "/clients/ehs.svg", name: "EHS Analytical Solutions", w: 300, h: 300 },
+  { key: "ehs", src: "/clients/ehs.svg", name: "EHS Analytical Solutions", w: 300, h: 300, square: true },
   { key: "iepa", src: "/clients/iepa.png", name: "Independent Energy Producers Association", w: 915, h: 267 },
-  { key: "aca", src: "/clients/aca.svg", name: "Association of California Airports", w: 300, h: 300 },
+  { key: "aca", src: "/clients/aca.svg", name: "Association of California Airports", w: 300, h: 300, square: true },
   { key: "propfirms", src: "/clients/propfirms.png", name: "PropFirms", w: 1453, h: 397 },
   { key: "calstrat", src: "/clients/calstrat.svg", name: "California Strategies", w: 586, h: 309, label: "California Strategies" },
 ];
@@ -34,7 +34,15 @@ export function BrandMarquee() {
     key: client.key,
     content: (
       <div className="logo-tile">
-        <Image src={client.src} alt={client.name} width={client.w} height={client.h} unoptimized />
+        <Image
+          src={client.src}
+          alt={client.name}
+          width={client.w}
+          height={client.h}
+          loading="eager"
+          data-square={client.square ? "true" : undefined}
+          unoptimized
+        />
         {client.label && <span aria-hidden="true">{client.label}</span>}
       </div>
     ),

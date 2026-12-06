@@ -129,8 +129,12 @@ export function AudiencePage({ content }: { content: AudienceContent }) {
         </section>
 
         <a href={mailto} className="primary-band group block overflow-hidden py-14 sm:py-20 px-[var(--gutter)] text-center">
-          <span className="band-text block whitespace-normal transition-transform duration-500 ease-standard group-hover:scale-[1.03]">
+          <span className="band-text block whitespace-normal transition-transform duration-500 ease-standard group-hover:scale-[1.02]">
             {content.closing}
+          </span>
+          <span className="band-cta-pill mt-6">
+            <span>Email dev@notewaredigital.com</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 ease-standard group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
           </span>
         </a>
       </main>
