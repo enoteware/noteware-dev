@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   motion,
   useMotionValue,
+  useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
@@ -15,6 +16,7 @@ import { projects as allProjects, type Project } from "../work";
 
 const QUERY = "(min-width: 768px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)";
 const TILT_QUERY = "(hover: hover) and (prefers-reduced-motion: no-preference)";
+const SCROLL_RATIO = 0.55;
 
 function useMedia(query: string) {
   return useSyncExternalStore(
@@ -109,10 +111,10 @@ export function ProjectSlab({
           </div>
         </div>
       </motion.div>
-      <div className="flex items-start justify-between gap-4 mt-6">
+      <div className="flex items-start justify-between gap-4 mt-4">
         <div>
-          <h4 className="text-h2 font-bold tracking-tighter group-hover:text-primary transition-colors">{project.name}</h4>
-          <p className="text-muted-foreground mt-1">{project.what}</p>
+          <h3 className="text-h2 font-bold tracking-tighter group-hover:text-primary transition-colors">{project.name}</h3>
+          <p className="text-muted-foreground mt-0.5">{project.what}</p>
         </div>
         <span className="chip shrink-0">{project.kind}</span>
       </div>
@@ -120,11 +122,14 @@ export function ProjectSlab({
   );
 }
 
-function Heading() {
+function Heading({ controls }: { controls?: React.ReactNode }) {
   return (
-    <div className="max-w-page mx-auto w-full px-[var(--gutter)] mb-8">
-      <h2 id="portfolio-heading" className="eyebrow">Portfolio</h2>
-      <h3 className="section-title mt-3">Live and <em>in use.</em></h3>
+    <div className="max-w-page mx-auto w-full px-[var(--gutter)] mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <p className="eyebrow">Portfolio</p>
+        <h2 id="portfolio-heading" className="section-title mt-3">Live and <em>in use.</em></h2>
+      </div>
+      {controls}
     </div>
   );
 }
@@ -147,6 +152,7 @@ function PinnedPortfolio() {
   const outer = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [travel, setTravel] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useLayoutEffect(() => {
     if (!track.current) return;
@@ -163,8 +169,24 @@ function PinnedPortfolio() {
     };
   }, []);
 
+  const scrollDistance = Math.round(travel * SCROLL_RATIO);
   const { scrollYProgress } = useScroll({ target: outer, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, [0, 1], [0, -travel]);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const idx = Math.min(allProjects.length - 1, Math.max(0, Math.round(latest * (allProjects.length - 1))));
+    setActiveIndex(idx);
+  });
+
+  const scrollToIndex = useCallback(
+    (index: number) => {
+      if (!outer.current || scrollDistance <= 0) return;
+      const clamped = Math.min(allProjects.length - 1, Math.max(0, index));
+      const ratio = clamped / Math.max(allProjects.length - 1, 1);
+      window.scrollTo({ top: outer.current.offsetTop + Math.round(ratio * scrollDistance), behavior: "smooth" });
+    },
+    [scrollDistance]
+  );
 
   // Keyboard focus moves the page to the matching scroll position, because the
   // track only moves with vertical scroll.
@@ -173,14 +195,45 @@ function PinnedPortfolio() {
     if (!outer.current || !track.current || !card.matches(":focus-visible")) return;
     const first = track.current.children[0] as HTMLElement;
     const offset = Math.min(Math.max(card.offsetLeft - first.offsetLeft, 0), travel);
-    window.scrollTo(0, outer.current.offsetTop + offset);
+    window.scrollTo(0, outer.current.offsetTop + Math.round(offset * SCROLL_RATIO));
   };
 
+  const controls = (
+    <div className="flex items-center gap-3 self-start sm:self-end pb-1">
+      <span className="font-mono text-caption text-muted-foreground tabular-nums">
+        {String(activeIndex + 1).padStart(2, "0")} / {String(allProjects.length).padStart(2, "0")}
+      </span>
+      <div className="w-24 h-1 rounded-pill bg-secondary overflow-hidden" aria-hidden="true">
+        <motion.div className="h-full bg-primary origin-left" style={{ scaleX: scrollYProgress }} />
+      </div>
+      <div className="flex items-center gap-1.5">
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm !px-2"
+          onClick={() => scrollToIndex(activeIndex - 1)}
+          disabled={activeIndex === 0}
+          aria-label="Previous project"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+        </button>
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm !px-2"
+          onClick={() => scrollToIndex(activeIndex + 1)}
+          disabled={activeIndex === allProjects.length - 1}
+          aria-label="Next project"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  );
+
   return (
-    <section id="portfolio" ref={outer} className="relative border-t" style={{ height: `calc(100vh + ${travel}px)` }} aria-labelledby="portfolio-heading">
-      <div className="sticky top-0 h-screen overflow-clip flex flex-col justify-center pt-16">
-        <Heading />
-        <motion.div ref={track} className="flex gap-16 w-max px-[max(var(--gutter),calc((100vw-77.5rem)/2+var(--gutter)))]" style={{ x }} onFocus={revealFocused}>
+    <section id="portfolio" ref={outer} className="relative border-t" style={{ height: `calc(100vh + ${scrollDistance}px)` }} aria-labelledby="portfolio-heading">
+      <div className="sticky top-0 h-screen overflow-clip flex flex-col justify-center pt-16 pb-6">
+        <Heading controls={controls} />
+        <motion.div ref={track} className="flex gap-12 w-max px-[max(var(--gutter),calc((100vw-77.5rem)/2+var(--gutter)))]" style={{ x }} onFocus={revealFocused}>
           {allProjects.map((project) => (
             <ProjectSlab key={project.name} project={project} trackX={x} />
           ))}

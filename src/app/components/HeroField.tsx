@@ -47,8 +47,8 @@ export function HeroField({
       if (disposed) return;
 
       const small = window.innerWidth < 768;
-      const COLS = small ? 26 : 48;
-      const ROWS = small ? 18 : 28;
+      const COLS = small ? 18 : 48;
+      const ROWS = 28;
       const GAP = 1.14;
 
       let renderer: InstanceType<typeof THREE.WebGLRenderer>;

@@ -18,7 +18,7 @@ const jetbrainsMono = localFont({
 
 export const metadata: Metadata = {
   title: "noteware.dev | AI-Native Dev Studio",
-  description: "High-end product engineering and AI-native digital solutions for forward-thinking founders.",
+  description: "Senior-led product design, software engineering, and AI automation for founders, business owners, and associations.",
 };
 
 export default function RootLayout({

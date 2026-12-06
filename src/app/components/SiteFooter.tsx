@@ -12,7 +12,7 @@ export function SiteFooter() {
               <Logo />
             </div>
             <p className="text-muted-foreground max-w-sm">
-              High-end product engineering for forward-thinking founders.
+              Senior-led design, software engineering, and AI systems for businesses and associations.
             </p>
           </div>
           <nav className="contents" aria-label="Footer navigation">
@@ -45,7 +45,9 @@ export function SiteFooter() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pt-6 border-t text-caption text-muted-foreground">
           <p>&copy; 2026 noteware.dev</p>
           <p className="flex items-center gap-2 flex-wrap">
-            Built with AI-Native Craft <span aria-hidden="true">&middot;</span> San Diego, CA <span aria-hidden="true">&middot;</span> Animations by Aceternity UI
+            <span>Senior-led product craft</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>San Diego, CA</span>
           </p>
         </div>
       </div>

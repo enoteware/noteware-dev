@@ -33,7 +33,7 @@ export function HeroSection({
   chip = "Now accepting partners",
   lead = "AI-Native",
   accent = "Product Craft.",
-  sub = "We partner with founders to build high-stakes digital products. Senior-led design, robust engineering, and deep AI integration.",
+  sub = "We partner with founders, business owners, and associations to ship websites, custom software, and AI workflows — one senior-led team from brand to production.",
   mailto = "mailto:dev@notewaredigital.com",
   compact = false,
 }: {
@@ -58,7 +58,7 @@ export function HeroSection({
     <MotionConfig reducedMotion="user">
       <div
         ref={ref}
-        className="relative overflow-hidden border-b grid place-items-center min-h-[calc(100svh-4rem)] px-[var(--gutter)] pt-10 pb-24"
+        className="relative overflow-hidden border-b grid place-items-center min-h-[calc(100svh-4rem)] px-[var(--gutter)] pt-8 pb-20 sm:pt-10 sm:pb-24"
       >
         {!ready && (
           <>

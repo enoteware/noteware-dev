@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { HeroSection } from "./components/HeroSection";
 import { ProofOfCraft } from "./components/ProofOfCraft";
@@ -7,7 +8,6 @@ import { BrandMarquee } from "./components/BrandMarquee";
 import { SiteFooter } from "./components/SiteFooter";
 import { Portfolio } from "./components/Portfolio";
 import { ScrollWords } from "./components/ScrollWords";
-import { VelocityBand } from "./components/VelocityBand";
 
 const services = [
   {
@@ -63,20 +63,21 @@ export default function Home() {
         {/* Brand Marquee */}
         <BrandMarquee />
 
-        <VelocityBand />
-
         {/* Who we help */}
         <section className="max-w-page mx-auto w-full px-[var(--gutter)] py-14 sm:py-20" aria-labelledby="audience-heading">
           <ScrollReveal className="mb-10">
-            <h2 id="audience-heading" className="eyebrow">Who we help</h2>
+            <p className="eyebrow">Who we help</p>
+            <h2 id="audience-heading" className="section-title mt-3">
+              Built for teams with real work to ship.
+            </h2>
           </ScrollReveal>
           <ScrollReveal className="grid md:grid-cols-2 gap-4">
             {[
-              { href: "/associations", lead: "For", accent: "associations.", desc: "Conference registration, dues, member directories, board records and websites." },
-              { href: "/business-owners", lead: "For", accent: "business owners.", desc: "Brand, websites, Shopify stores, email marketing and automation." },
+              { href: "/associations", title: "For associations.", desc: "Conference registration, dues, member directories, board records and websites." },
+              { href: "/business-owners", title: "For business owners.", desc: "Brand, websites, Shopify stores, email marketing and automation." },
             ].map((item) => (
               <Link key={item.href} href={item.href} className="cta-band group block !p-8 sm:!p-12 transition-transform duration-200 ease-standard motion-safe:hover:-translate-y-0.5">
-                <span className="section-title block">{item.lead} <em>{item.accent}</em></span>
+                <h3 className="section-title !text-[clamp(28px,3.6vw,52px)] block">{item.title}</h3>
                 <span className="sub block mt-4">{item.desc}</span>
                 <span className="btn btn-primary mt-6">
                   See how we help
@@ -92,10 +93,10 @@ export default function Home() {
           <div className="max-w-page mx-auto px-[var(--gutter)]">
             <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
               <div className="max-w-2xl">
-                <h2 id="work-heading" className="eyebrow">Flagship Showcase</h2>
-                <h3 className="section-title mt-3 mb-3">Natural Catch Seafoods</h3>
+                <p className="eyebrow">Flagship Showcase</p>
+                <h2 id="work-heading" className="section-title mt-3 mb-3">Natural Catch Seafoods</h2>
                 <p className="sub">
-                  End-to-end brand transformation and e-commerce infrastructure for the world&apos;s premier sustainable seafood brand.
+                  End-to-end brand transformation and e-commerce infrastructure for a leading sustainable seafood brand.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -105,16 +106,47 @@ export default function Home() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal className="cta-band flex flex-col md:flex-row md:items-end justify-between gap-8">
-              <div className="max-w-2xl">
+            <ScrollReveal className="cta-band grid lg:grid-cols-[1.05fr_1fr] items-center gap-8 lg:gap-12">
+              <div>
                 <p className="eyebrow mb-3">The Results</p>
-                <h4 className="section-title">
-                  Scaling a premier brand with <br className="hidden sm:block" /><em>intelligent automation.</em>
-                </h4>
+                <h3 className="section-title !text-[clamp(28px,3.6vw,54px)]">
+                  Scaling a consumer brand with intelligent automation.
+                </h3>
+                <p className="sub mt-5 max-w-xl">
+                  From a custom Shopify storefront and retail packaging system to automated Klaviyo lifecycle flows, real-time ERP sync, and AI-assisted internal ops — all owned by one team.
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <a href="https://naturalcatchtuna.com" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                    Visit live store
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+                  </a>
+                  <Link href="/#portfolio" className="btn btn-ghost bg-background">
+                    Explore all work
+                  </Link>
+                </div>
               </div>
-              <a href="https://naturalcatchtuna.com" target="_blank" rel="noopener noreferrer" className="btn btn-primary self-start md:self-end">
-                View project
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+              <a
+                href="https://naturalcatchtuna.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="browser-frame block group transition-transform duration-200 ease-standard motion-safe:hover:-translate-y-0.5"
+                aria-label="Open Natural Catch Seafoods website"
+              >
+                <div className="browser-bar" aria-hidden="true">
+                  <span className="browser-dot" />
+                  <span className="browser-dot" />
+                  <span className="browser-dot" />
+                  <span className="ml-2 truncate">naturalcatchtuna.com</span>
+                </div>
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <Image
+                    src="/work/naturalcatch.jpg"
+                    alt="Natural Catch Seafoods Shopify storefront"
+                    fill
+                    sizes="(min-width: 1024px) 46vw, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
               </a>
             </ScrollReveal>
 
@@ -128,10 +160,10 @@ export default function Home() {
         <section id="services" className="bg-sidebar border-y py-14 sm:py-20" aria-labelledby="services-heading">
           <div className="max-w-page mx-auto px-[var(--gutter)]">
             <ScrollReveal className="mb-12">
-              <h2 id="services-heading" className="eyebrow">What We Build</h2>
-              <h3 className="section-title mt-3">
-                Full-stack capability, <br /><em>single point of contact.</em>
-              </h3>
+              <p className="eyebrow">What We Build</p>
+              <h2 id="services-heading" className="section-title mt-3">
+                Full-stack capability, <br />single point of contact.
+              </h2>
             </ScrollReveal>
 
             <div className="grid gap-6">
@@ -144,7 +176,7 @@ export default function Home() {
                   <div className="service-num" aria-hidden="true">0{i + 1}</div>
                   <div>
                     <div className="tile mb-4">{service.icon}</div>
-                    <h4 className="section-title !text-[clamp(26px,3vw,44px)]">{service.category}</h4>
+                    <h3 className="section-title !text-[clamp(26px,3vw,44px)]">{service.category}</h3>
                   </div>
                   <ul className="space-y-3 md:pt-14">
                     {service.items.map((item) => (
@@ -162,9 +194,9 @@ export default function Home() {
 
         {/* Studio Philosophy */}
         <section id="about" className="max-w-page mx-auto w-full px-[var(--gutter)] py-14 sm:py-20" aria-labelledby="about-heading">
-          <h2 id="about-heading" className="sr-only">About noteware.dev</h2>
           <ScrollReveal className="mb-8">
-            <h3 className="section-title">Built for speed, <br /><em>scaled with intelligence.</em></h3>
+            <p className="eyebrow mb-3">About noteware.dev</p>
+            <h2 id="about-heading" className="section-title">Built for speed, <br /><em>scaled with intelligence.</em></h2>
           </ScrollReveal>
           <ScrollWords
             className="section-title !font-medium !text-[clamp(26px,3.6vw,56px)] !leading-[1.12] mb-16"
@@ -193,7 +225,7 @@ export default function Home() {
             ].map((item, i) => (
               <div key={item.title} className="flow-step">
                 <div className="num" aria-hidden="true">0{i + 1}</div>
-                <h4>{item.title}</h4>
+                <h3>{item.title}</h3>
                 <p>{item.desc}</p>
               </div>
             ))}
@@ -202,8 +234,12 @@ export default function Home() {
 
         {/* Closing call to action */}
         <a href="mailto:dev@notewaredigital.com" className="primary-band group block overflow-hidden py-14 sm:py-20 px-[var(--gutter)] text-center">
-          <span className="band-text block whitespace-normal transition-transform duration-500 ease-standard group-hover:scale-[1.03]">
+          <span className="band-text block whitespace-normal transition-transform duration-500 ease-standard group-hover:scale-[1.02]">
             Start a <em>project.</em>
+          </span>
+          <span className="band-cta-pill mt-6">
+            <span>Email dev@notewaredigital.com</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 ease-standard group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
           </span>
         </a>
       </main>
