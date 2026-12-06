@@ -152,12 +152,23 @@ function PinnedPortfolio() {
   const outer = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [travel, setTravel] = useState(0);
+  const cardOffsetsRef = useRef<number[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
 
   useLayoutEffect(() => {
     if (!track.current) return;
     const measure = () => {
-      if (track.current) setTravel(Math.max(track.current.scrollWidth - window.innerWidth, 0));
+      if (!track.current) return;
+      const maxTravel = Math.max(track.current.scrollWidth - window.innerWidth, 0);
+      setTravel(maxTravel);
+      const children = Array.from(track.current.children) as HTMLElement[];
+      const firstLeft = children[0]?.offsetLeft ?? 0;
+      cardOffsetsRef.current = children.map((el) =>
+        Math.min(Math.max(el.offsetLeft - firstLeft, 0), maxTravel)
+      );
+      setAtEnd(maxTravel <= 0);
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -174,18 +185,65 @@ function PinnedPortfolio() {
   const x = useTransform(scrollYProgress, [0, 1], [0, -travel]);
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    const idx = Math.min(allProjects.length - 1, Math.max(0, Math.round(latest * (allProjects.length - 1))));
-    setActiveIndex(idx);
+    const start = latest <= 0.005;
+    const end = travel <= 0 || latest >= 0.995;
+    setAtStart(start);
+    setAtEnd(end);
+
+    const offsets = cardOffsetsRef.current;
+    if (offsets.length === 0 || travel <= 0 || start) {
+      setActiveIndex(0);
+      return;
+    }
+    if (end) {
+      setActiveIndex(offsets.length - 1);
+      return;
+    }
+    const currentX = latest * travel;
+    let closest = 0;
+    let bestDist = Math.abs(offsets[0] - currentX);
+    for (let i = 1; i < offsets.length; i++) {
+      const dist = Math.abs(offsets[i] - currentX);
+      if (dist < bestDist) {
+        bestDist = dist;
+        closest = i;
+      }
+    }
+    setActiveIndex(closest);
   });
 
-  const scrollToIndex = useCallback(
-    (index: number) => {
+  const scrollToOffset = useCallback(
+    (offsetPx: number) => {
       if (!outer.current || scrollDistance <= 0) return;
-      const clamped = Math.min(allProjects.length - 1, Math.max(0, index));
-      const ratio = clamped / Math.max(allProjects.length - 1, 1);
-      window.scrollTo({ top: outer.current.offsetTop + Math.round(ratio * scrollDistance), behavior: "smooth" });
+      const clampedOffset = Math.min(Math.max(offsetPx, 0), travel);
+      window.scrollTo({
+        top: outer.current.offsetTop + Math.round(clampedOffset * SCROLL_RATIO),
+        behavior: "smooth",
+      });
     },
-    [scrollDistance]
+    [scrollDistance, travel]
+  );
+
+  const stepProject = useCallback(
+    (direction: -1 | 1) => {
+      const offsets = cardOffsetsRef.current;
+      if (offsets.length === 0 || travel <= 0) return;
+      const currentX = scrollYProgress.get() * travel;
+      if (direction === 1) {
+        const nextOffset = offsets.find((o) => o > currentX + 2);
+        scrollToOffset(nextOffset ?? travel);
+      } else {
+        let prevOffset = 0;
+        for (let i = offsets.length - 1; i >= 0; i--) {
+          if (offsets[i] < currentX - 2) {
+            prevOffset = offsets[i];
+            break;
+          }
+        }
+        scrollToOffset(prevOffset);
+      }
+    },
+    [scrollToOffset, scrollYProgress, travel]
   );
 
   // Keyboard focus moves the page to the matching scroll position, because the
@@ -210,8 +268,8 @@ function PinnedPortfolio() {
         <button
           type="button"
           className="btn btn-ghost btn-sm !px-2"
-          onClick={() => scrollToIndex(activeIndex - 1)}
-          disabled={activeIndex === 0}
+          onClick={() => stepProject(-1)}
+          disabled={atStart}
           aria-label="Previous project"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
@@ -219,8 +277,8 @@ function PinnedPortfolio() {
         <button
           type="button"
           className="btn btn-ghost btn-sm !px-2"
-          onClick={() => scrollToIndex(activeIndex + 1)}
-          disabled={activeIndex === allProjects.length - 1}
+          onClick={() => stepProject(1)}
+          disabled={atEnd}
           aria-label="Next project"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>

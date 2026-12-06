@@ -632,18 +632,22 @@
     gap: 8px;
     padding: 10px 18px;
     border-radius: 999px;
-    background: oklch(from var(--primary-foreground) l c h / 0.14);
-    border: 1px solid oklch(from var(--primary-foreground) l c h / 0.32);
-    color: var(--primary-foreground);
+    background: var(--primary-foreground);
+    border: 1px solid transparent;
+    color: var(--primary);
     font-size: 14px;
-    font-weight: 500;
-    transition: background-color var(--motion-fast) var(--ease-standard),
-      border-color var(--motion-fast) var(--ease-standard),
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--motion-base) var(--ease-standard),
       transform var(--motion-base) var(--ease-standard);
   }
   .group:hover .band-cta-pill {
-    background: oklch(from var(--primary-foreground) l c h / 0.22);
-    border-color: oklch(from var(--primary-foreground) l c h / 0.5);
+    box-shadow: var(--shadow-md);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .group:hover .band-cta-pill {
+      transform: translateY(-1px);
+    }
   }
   .portfolio-card {
     width: min(58vw, 900px, calc((100vh - 23.5rem) * 1.6));
