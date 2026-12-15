@@ -43,7 +43,7 @@ const toHome = [
   "guess",
 ];
 
-export const oldSiteRedirects = [
+const pages = [
   { source: "/privacy-policy/:path*", destination: "/privacy" },
   { source: "/terms-of-service/:path*", destination: "/terms" },
   { source: "/e-commerce-business/:path*", destination: "/business-owners" },
@@ -55,3 +55,13 @@ export const oldSiteRedirects = [
   { source: "/tag/:path*", destination: "/" },
   ...toHome.map((slug) => ({ source: `/${slug}/:path*`, destination: "/" })),
 ].map((rule) => ({ ...rule, permanent: true }));
+
+/* Old emails load images from the WordPress uploads folder. This is temporary:
+   it works only while the old Nexcess hosting is on. */
+const uploads = {
+  source: "/wp-content/uploads/:path*",
+  destination: "https://8e325796da.nxcli.net/wp-content/uploads/:path*",
+  permanent: false,
+};
+
+export const oldSiteRedirects = [uploads, ...pages];
