@@ -1,13 +1,13 @@
 'use client';
 
 import { useState } from 'react';
+import { CONTACT_EMAIL } from '../site';
 
 export default function FooterEmail() {
   const [copied, setCopied] = useState(false);
-  const email = 'dev@notewaredigital.com';
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText(email);
+    navigator.clipboard.writeText(CONTACT_EMAIL);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

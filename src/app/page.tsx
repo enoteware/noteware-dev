@@ -9,7 +9,7 @@ import { SiteFooter } from "./components/SiteFooter";
 import { MoreClients } from "./components/MoreClients";
 import { Portfolio } from "./components/Portfolio";
 import { ScrollWords } from "./components/ScrollWords";
-import { pageMetadata } from "./site";
+import { CONTACT_EMAIL, pageMetadata } from "./site";
 
 export const metadata = pageMetadata({
   path: "/",
@@ -242,12 +242,12 @@ export default function Home() {
         </section>
 
         {/* Closing call to action */}
-        <a href="mailto:dev@notewaredigital.com" className="primary-band group block overflow-hidden py-14 sm:py-20 px-[var(--gutter)] text-center">
+        <a href={`mailto:${CONTACT_EMAIL}`} className="primary-band group block overflow-hidden py-14 sm:py-20 px-[var(--gutter)] text-center">
           <span className="band-text block whitespace-normal transition-transform duration-500 ease-standard group-hover:scale-[1.02]">
             Start a <em>project.</em>
           </span>
           <span className="band-cta-pill mt-6">
-            <span>Email dev@notewaredigital.com</span>
+            <span>Email {CONTACT_EMAIL}</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 ease-standard group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
           </span>
         </a>
