@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { oldSiteRedirects } from "./src/app/old-site-redirects";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -19,6 +20,9 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return oldSiteRedirects;
+  },
   async headers() {
     return [
       {

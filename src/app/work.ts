@@ -18,3 +18,17 @@ export const regably: Project = { name: "Regably", kind: "Our product", url: "ht
 export const invoi: Project = { name: "Invoi", kind: "Our product", url: "https://app.noteware.dev", host: "app.noteware.dev", img: "/work/invoi.jpg", what: "Our client workspace for projects, tasks and invoices." };
 
 export const projects = [naturalCatch, ehs, propFirms, iepa, aca, calStrat, regably, invoi];
+
+/** Clients from the old notewaredigital.com portfolio whose sites are still online. */
+export const moreClients = [
+  { name: "California Distributors Association", url: "https://californiadistributorsassociation.com" },
+  { name: "Capitol Strategies Group", url: "https://capitolstrategiesgroup.com" },
+  { name: "Cornerstone First Mortgage", url: "https://cfmtg.com" },
+  { name: "The Carolina Mortgage Coach", url: "https://carolinamortgagecoach.com" },
+  { name: "IB CPA", url: "https://ibcpa.com" },
+  { name: "Phoenix Bottles", url: "https://phoenixbottles.co" },
+  { name: "DRESSFRESH", url: "https://dressfresh.com" },
+  { name: "CultureRoute", url: "https://courses.cultureroute.com" },
+  { name: "The Shawarma Guys", url: "https://theshawarmaguys.com" },
+  { name: "Rescue Paws Thailand", url: "https://rescuepawsthailand.org" },
+];
