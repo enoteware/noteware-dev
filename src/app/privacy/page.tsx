@@ -22,6 +22,7 @@ export default function PrivacyPage() {
             "Project content: tasks, comments, files, messages, recordings, proposals, and approvals that you or your team share with us.",
             "Billing records: invoices, payment status, and receipts. Stripe or PayPal collects your card details. We do not receive or store full card numbers.",
             "Signatures: when you sign a proposal, we keep your name, your signature, the time, your IP address, and your browser type as proof of the approval.",
+            "Activity: when an invoice or proposal page is viewed, and when an email we sent is delivered, opened, or clicked.",
             "Technical data: IP addresses, browser type, and server logs that keep the service working and safe.",
           ],
         },

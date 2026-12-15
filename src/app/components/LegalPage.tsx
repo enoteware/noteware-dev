@@ -20,12 +20,12 @@ export function LegalPage({ title, updated, intro, sections }: {
       <FloatingNav />
       <main id="main" className="flex-1 w-full pt-16">
         <article className="max-w-[46rem] mx-auto px-[var(--gutter)] py-14 sm:py-20">
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">{title}</h1>
+          <h1 className="text-[2.25rem] sm:text-[3rem] leading-[1.1] font-bold tracking-tight">{title}</h1>
           <p className="mt-3 text-muted-foreground">Last updated {updated}</p>
-          <p className="mt-8 text-lg leading-relaxed">{intro}</p>
+          <p className="mt-8 text-[1.125rem] leading-relaxed">{intro}</p>
           {sections.map((section) => (
             <section key={section.title} className="mt-10 space-y-4 leading-relaxed">
-              <h2 className="text-2xl font-semibold tracking-tight">{section.title}</h2>
+              <h2 className="text-[1.375rem] leading-snug font-semibold tracking-tight">{section.title}</h2>
               {section.paragraphs?.map((text) => <p key={text}>{text}</p>)}
               {section.items && (
                 <ul className="list-disc pl-5 space-y-2">
@@ -35,7 +35,7 @@ export function LegalPage({ title, updated, intro, sections }: {
             </section>
           ))}
           <section className="mt-10 space-y-4 leading-relaxed">
-            <h2 className="text-2xl font-semibold tracking-tight">Contact us</h2>
+            <h2 className="text-[1.375rem] leading-snug font-semibold tracking-tight">Contact us</h2>
             <p>
               Noteware Digital Solutions, San Diego, California. Email{" "}
               <a className="text-primary underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
