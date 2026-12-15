@@ -46,7 +46,11 @@ export function SiteFooter() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pt-6 border-t text-caption text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} {LEGAL_NAME}</p>
           <p className="flex items-center gap-2 flex-wrap">
-            <span>Senior-led product craft</span>
+            <Link href="/privacy" className="link-quiet">Privacy</Link>
+            <span aria-hidden="true">&middot;</span>
+            <Link href="/terms" className="link-quiet">Terms</Link>
+            <span aria-hidden="true">&middot;</span>
+            <Link href="/accessibility" className="link-quiet">Accessibility</Link>
             <span aria-hidden="true">&middot;</span>
             <span>San Diego, CA</span>
           </p>
