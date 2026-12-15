@@ -691,6 +691,26 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line {
+    animation: hero-line 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .hero-rise {
+    animation: hero-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+@keyframes hero-line {
+  from {
+    transform: translateY(60%);
+  }
+}
+/* No opacity here: transparent text does not count as painted, so a fade makes the page measure slow. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(14px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-pause {
     display: none;

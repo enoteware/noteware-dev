@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { AudiencePage, type AudienceContent } from "../components/AudiencePage";
 import { ehs, naturalCatch, propFirms } from "../work";
+import { pageMetadata } from "../site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/business-owners",
   title: "For business owners | noteware.dev",
   description: "Brand, websites, Shopify stores, email marketing and automation for business owners, from one senior-led team.",
-};
+});
 
 const content: AudienceContent = {
   chip: "For business owners",

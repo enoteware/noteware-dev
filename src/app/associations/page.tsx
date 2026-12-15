@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { AudiencePage, type AudienceContent } from "../components/AudiencePage";
 import { aca, iepa, regably } from "../work";
+import { pageMetadata } from "../site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/associations",
   title: "For associations | noteware.dev",
   description: "Conference registration, dues, member directories, board records and websites for associations, built and run by one team.",
-};
+});
 
 const content: AudienceContent = {
   chip: "For associations",

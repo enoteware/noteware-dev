@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform, type MotionValue } from "framer-motion
 import { usePrefersReducedMotion } from "./useMotionPreference";
 
 function Word({ word, range, progress }: { word: string; range: [number, number]; progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, range, [0.22, 1]);
+  const opacity = useTransform(progress, range, [0.6, 1]);
   return <motion.span style={{ opacity }}>{word} </motion.span>;
 }
 

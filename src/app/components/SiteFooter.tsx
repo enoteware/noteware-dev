@@ -1,6 +1,7 @@
 import Link from "next/link";
 import FooterEmail from "./FooterEmail";
 import { Logo } from "./Logo";
+import { LEGAL_NAME } from "../site";
 
 export function SiteFooter() {
   return (
@@ -43,7 +44,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pt-6 border-t text-caption text-muted-foreground">
-          <p>&copy; 2026 noteware.dev</p>
+          <p>&copy; {new Date().getFullYear()} {LEGAL_NAME}</p>
           <p className="flex items-center gap-2 flex-wrap">
             <span>Senior-led product craft</span>
             <span aria-hidden="true">&middot;</span>
