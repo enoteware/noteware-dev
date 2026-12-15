@@ -50,7 +50,7 @@ export default function PrivacyPage() {
         {
           title: "Google account data",
           paragraphs: [
-            "If a Google account is connected, we use Gmail data only to match messages to projects, show them in the workspace, and prepare tasks and replies. The AI services listed above may process that text for this purpose. Our use of information received from Google APIs follows the Google API Services User Data Policy, including the Limited Use requirements. We do not use it for advertising.",
+            "If a Google account is connected, we use Gmail data only to match messages to projects, show them in the workspace, and prepare tasks and replies. We store copies of those messages in the workspace, and our team can export them. The AI services listed above may process that text for this purpose. Our use of information received from Google APIs follows the Google API Services User Data Policy, including the Limited Use requirements. We do not use it for advertising.",
           ],
         },
         {
@@ -75,7 +75,7 @@ export default function PrivacyPage() {
         {
           title: "Your choices",
           paragraphs: [
-            "You can ask to see, correct, export, or delete your personal information. Email us from the address on your account so we can confirm it is you. We will not treat you differently because you asked.",
+            "You can ask to see, correct, export, or delete your personal information. Email us from the address you used with us, even if you do not have an account, so we can confirm it is you. We will not treat you differently because you asked.",
           ],
         },
         {
