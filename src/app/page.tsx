@@ -8,6 +8,13 @@ import { BrandMarquee } from "./components/BrandMarquee";
 import { SiteFooter } from "./components/SiteFooter";
 import { Portfolio } from "./components/Portfolio";
 import { ScrollWords } from "./components/ScrollWords";
+import { pageMetadata } from "./site";
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: "noteware.dev | AI-Native Dev Studio",
+  description: "Senior-led product design, software engineering, and AI automation for founders, business owners, and associations.",
+});
 
 const services = [
   {

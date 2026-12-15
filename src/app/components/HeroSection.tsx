@@ -12,19 +12,11 @@ const cells = Array.from({ length: 120 }, (_, i) => {
   return step % 7 === 0 ? HUES[step % 4] : null;
 });
 
-const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
+/* Entrances are CSS so the headline paints before the page scripts load. */
 function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
   return (
     <span className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
-      <motion.span
-        className="block"
-        initial={{ y: "105%" }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.9, delay, ease: EASE_OUT }}
-      >
-        {children}
-      </motion.span>
+      <span className="hero-line block" style={{ animationDelay: `${delay}s` }}>{children}</span>
     </span>
   );
 }
@@ -81,26 +73,17 @@ export function HeroSection({
         <div className="hero-text-scrim" aria-hidden="true" />
 
         <motion.div className="relative text-center" style={reduced ? { opacity } : { y, opacity }}>
-          <motion.div
-            className="chip"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE_OUT }}
-          >
+          <div className="chip hero-rise">
             <span className="chip-dot" aria-hidden="true" />
             {chip}
-          </motion.div>
+          </div>
 
           <h1 className={`headline mt-[22px] mb-6 ${compact ? "headline-page" : ""}`}>
-            <Line delay={0.1}>{lead}</Line>
-            <Line delay={0.22}><em>{accent}</em></Line>
+            <Line delay={0}>{lead}</Line>
+            <Line delay={0.08}><em>{accent}</em></Line>
           </h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5, ease: EASE_OUT }}
-          >
+          <div className="hero-rise" style={{ animationDelay: "0.2s" }}>
             <p className="sub max-w-[620px] mx-auto mb-7">
               {sub}
             </p>
@@ -112,7 +95,7 @@ export function HeroSection({
               </a>
               <Link href="/#portfolio" className="btn btn-ghost bg-background">See our work</Link>
             </div>
-          </motion.div>
+          </div>
         </motion.div>
 
         <button

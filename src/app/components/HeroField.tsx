@@ -3,6 +3,17 @@
 import { useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "./useMotionPreference";
 
+function pageIdle() {
+  return new Promise<void>((resolve) => {
+    const whenIdle = () => {
+      if ("requestIdleCallback" in window) window.requestIdleCallback(() => resolve(), { timeout: 2000 });
+      else setTimeout(resolve, 300);
+    };
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
+  });
+}
+
 /** Reads a CSS color token as sRGB, whatever color space it was written in. */
 function tokenRgb(name: string): [number, number, number] {
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -42,6 +53,9 @@ export function HeroField({
     let teardown = () => {};
 
     (async () => {
+      // three.js is heavy. Wait for the page to load and go idle. The CSS grid shows until then.
+      await pageIdle();
+      if (disposed) return;
       const THREE = await import("three");
       const { RoundedBoxGeometry } = await import("three/examples/jsm/geometries/RoundedBoxGeometry.js");
       if (disposed) return;
