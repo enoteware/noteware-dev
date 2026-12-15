@@ -6,6 +6,7 @@ import { ScrollReveal } from "./components/ui/ScrollReveal";
 import { FloatingNav } from "./components/FloatingNav";
 import { BrandMarquee } from "./components/BrandMarquee";
 import { SiteFooter } from "./components/SiteFooter";
+import { MoreClients } from "./components/MoreClients";
 import { Portfolio } from "./components/Portfolio";
 import { ScrollWords } from "./components/ScrollWords";
 import { pageMetadata } from "./site";
@@ -162,6 +163,7 @@ export default function Home() {
         </section>
 
         <Portfolio />
+        <MoreClients />
 
         {/* Services Grid */}
         <section id="services" className="bg-sidebar border-y py-14 sm:py-20" aria-labelledby="services-heading">
