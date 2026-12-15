@@ -25,6 +25,7 @@ const toHome = [
   "testing-out-video-summarizer",
   "blog",
   "home-2019",
+  "home-new",
   "welcome",
   "contact-us",
   "myai-account",
@@ -43,14 +44,14 @@ const toHome = [
 ];
 
 export const oldSiteRedirects = [
-  { source: "/privacy-policy", destination: "/privacy" },
-  { source: "/terms-of-service", destination: "/terms" },
-  { source: "/e-commerce-business", destination: "/business-owners" },
-  { source: "/services/ecommerce", destination: "/business-owners" },
+  { source: "/privacy-policy/:path*", destination: "/privacy" },
+  { source: "/terms-of-service/:path*", destination: "/terms" },
+  { source: "/e-commerce-business/:path*", destination: "/business-owners" },
+  { source: "/services/ecommerce/:path*", destination: "/business-owners" },
   { source: "/services/:path*", destination: "/#services" },
   { source: "/project/:path*", destination: "/#portfolio" },
   { source: "/built-with/:path*", destination: "/#portfolio" },
   { source: "/category/:path*", destination: "/" },
   { source: "/tag/:path*", destination: "/" },
-  ...toHome.map((slug) => ({ source: `/${slug}`, destination: "/" })),
+  ...toHome.map((slug) => ({ source: `/${slug}/:path*`, destination: "/" })),
 ].map((rule) => ({ ...rule, permanent: true }));
