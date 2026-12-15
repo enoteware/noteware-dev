@@ -5,6 +5,7 @@ import { ProjectSlab } from "./Portfolio";
 import { SiteFooter } from "./SiteFooter";
 import { ScrollReveal } from "./ui/ScrollReveal";
 import { type Project } from "../work";
+import { CONTACT_EMAIL } from "../site";
 
 export type AudienceContent = {
   chip: string;
@@ -29,7 +30,7 @@ const steps = [
 ];
 
 export function AudiencePage({ content }: { content: AudienceContent }) {
-  const mailto = `mailto:dev@notewaredigital.com?subject=${encodeURIComponent(content.subject)}`;
+  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(content.subject)}`;
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <a href="#main" className="skip-link">Skip to content</a>
@@ -133,7 +134,7 @@ export function AudiencePage({ content }: { content: AudienceContent }) {
             {content.closing}
           </span>
           <span className="band-cta-pill mt-6">
-            <span>Email dev@notewaredigital.com</span>
+            <span>Email {CONTACT_EMAIL}</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 ease-standard group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
           </span>
         </a>

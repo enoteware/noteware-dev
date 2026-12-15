@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from "react";
 import { motion, MotionConfig, useScroll, useTransform } from "framer-motion";
 import { HeroField } from "./HeroField";
 import { usePrefersReducedMotion } from "./useMotionPreference";
+import { CONTACT_EMAIL } from "../site";
 
 const HUES = [245, 220, 245, 195];
 const cells = Array.from({ length: 120 }, (_, i) => {
@@ -26,7 +27,7 @@ export function HeroSection({
   lead = "AI-Native",
   accent = "Product Craft.",
   sub = "We partner with founders, business owners, and associations to ship websites, custom software, and AI workflows — one senior-led team from brand to production.",
-  mailto = "mailto:dev@notewaredigital.com",
+  mailto = `mailto:${CONTACT_EMAIL}`,
   compact = false,
 }: {
   chip?: string;

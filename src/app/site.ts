@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://www.noteware.dev";
+export const SITE_URL = "https://noteware.dev";
 export const SITE_NAME = "noteware.dev";
 export const LEGAL_NAME = "Noteware Digital Solutions";
-export const CONTACT_EMAIL = "dev@notewaredigital.com";
+export const CONTACT_EMAIL = "hello@inbox.noteware.dev";
 
 const shareImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "noteware.dev. AI-native dev studio for businesses and associations." };
 
