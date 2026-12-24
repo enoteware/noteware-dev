@@ -11,13 +11,14 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="December 15, 2026"
+      updated="December 24, 2026"
       intro="Noteware Digital Solutions runs noteware.dev and the client workspace at app.noteware.dev. This page says what information we collect, why we need it, and what you can ask us to do with it."
       sections={[
         {
           title: "What we collect",
           items: [
             "Requests: when you use the request form, we get your name, work email, request title, and message.",
+            "Newsletter: your email address, if you sign up for our newsletter.",
             "Account details: your name, email address, organization, and sign-in details.",
             "Project content: tasks, comments, files, messages, recordings, proposals, and approvals that you or your team share with us.",
             "Billing records: invoices, payment status, and receipts. Stripe or PayPal collects your card details. We do not receive or store full card numbers.",
@@ -37,6 +38,7 @@ export default function PrivacyPage() {
           items: [
             "To answer your request, do the work you hired us for, and support you.",
             "To send project updates, invoices, and account notices.",
+            "To send you our newsletter, if you signed up for it. Every issue has a link to unsubscribe.",
             "To keep accounts and records secure.",
             "To meet tax, accounting, and legal duties.",
           ],
@@ -70,6 +72,7 @@ export default function PrivacyPage() {
           title: "How long we keep it",
           paragraphs: [
             "We keep project and account information while you are a client, and after that for as long as we need it for support, tax, accounting, or legal reasons. You can ask us to delete it sooner. We will tell you if we must keep something.",
+            "If you unsubscribe from the newsletter, we stop sending it. We keep your address only so we do not email you again, and you can ask us to delete it.",
           ],
         },
         {
