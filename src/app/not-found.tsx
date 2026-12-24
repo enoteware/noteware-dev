@@ -21,7 +21,7 @@ export default function NotFound() {
           </div>
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter newsletter={false} />
     </div>
   );
 }
